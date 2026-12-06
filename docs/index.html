@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galang Kangin | Tech Hobbyist</title>
+  <meta name="description" content="Galang Kangin is a tech hobbyist expressing creativity through open audio firmware, guitar DSP, embedded hardware, Linux workflows, and self-hosted systems.">
+  <link rel="canonical" href="https://galangkangin.github.io/">
+
+  <!-- <meta name="google-site-verification" content="PASTE_YOUR_CODE_HERE"> -->
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Galang Kangin | Tech Hobbyist">
+  <meta property="og:description" content="Galang Kangin is just someone that is expressing their own creativity cause of boredom and urge to try new stuff.">
+  <meta property="og:url" content="https://galangkangin.github.io/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Galang Kangin | Tech Hobbyist">
+  <meta name="twitter:description" content="Galang Kangin is just someone that is expressing their own creativity cause of boredom and urge to try new stuff.">
+
+  <!-- Inline SVG Data-URI Favicon (Obsidian Squircle + Signal-Orange Pulse Waveform) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='220' fill='%230B0D10'/%3E%3Crect x='24' y='24' width='976' height='976' rx='196' fill='none' stroke='%23222832' stroke-width='20'/%3E%3Cpath d='M 230 512 H 352 L 424 316 L 516 708 L 606 432 L 664 512 H 794' fill='none' stroke='%23F2541B' stroke-width='62' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Structured Data: Person Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Galang Kangin",
+    "url": "https://galangkangin.github.io/",
+    "description": "Galang Kangin is just someone that is expressing their own creativity cause of boredom and urge to try new stuff.",
+    "sameAs": [
+      "https://github.com/GalangKangin",
+      "https://github.com/GalangKangin/OpenGP150"
+    ],
+    "mainEntityOfPage": "https://github.com/GalangKangin/OpenGP150",
+    "knowsAbout": [
+      "Audio DSP",
+      "Embedded Rust",
+      "Guitar Electronics",
+      "Microcontrollers",
+      "Linux Systems",
+      "Self-Hosted Infrastructure"
+    ]
+  }
+  </script>
+
+  <!-- Typography: Space Grotesk (Display/Headings) + Inter (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0D10',
+            graphite: '#12161C',
+            hairline: '#222832',
+            alabaster: '#F3F5F7',
+            slateMuted: '#98A2B0',
+            signal: '#F2541B',
+            signalHover: '#FF6B35'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0B0D10;
+      --bg-graphite: #12161C;
+      --border-hairline: #222832;
+      --text-primary: #F3F5F7;
+      --text-muted: #98A2B0;
+      --accent-signal: #F2541B;
+      --accent-signal-hover: #FF6B35;
+
+      /* Strictly 3 Body Type Steps Below Hero */
+      --text-heading: clamp(1.75rem, 2.8vw, 2.35rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    .brand-wordmark {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .hero-title {
+      font-size: clamp(3.25rem, 8.2vw, 6.75rem);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-heading {
+      font-size: var(--text-heading);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .body-copy {
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 65ch;
+    }
+
+    .item-title {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: var(--text-body);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .ui-meta {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Full-Bleed Top Hero Illumination Behind Borderless Nav */
+    .hero-surface {
+      background: radial-gradient(
+        ellipse 66% 42% at 50% 0%,
+        rgba(242, 84, 27, 0.12),
+        rgba(18, 22, 28, 0.28) 54%,
+        rgba(11, 13, 16, 0) 100%
+      );
+    }
+
+    /* Explicit Property Transitions Only */
+    .studio-link {
+      transition-property: color, opacity;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-studio);
+    }
+
+    .studio-cta {
+      transition-property: background-color, transform;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-studio);
+    }
+
+    .studio-cta:hover {
+      transform: translateY(-1px);
+    }
+
+    .studio-cta:active {
+      transform: translateY(0);
+    }
+
+    .header-bar {
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition-property: background-color, border-color;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-studio);
+    }
+
+    .header-bar.is-scrolled {
+      background-color: rgba(11, 13, 16, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-hairline);
+    }
+
+    /* Connected Segmented Controls (Single Track, Zero Isolated Chips) */
+    .segmented-track {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      max-width: 100%;
+    }
+
+    .segmented-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .segmented-option {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition-property: background-color, border-color, color;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-studio);
+    }
+
+    .segmented-option:hover {
+      color: var(--text-primary);
+    }
+
+    .segmented-input:checked + .segmented-option {
+      background-color: #1A2029;
+      border-color: #303846;
+      color: var(--text-primary);
+    }
+
+    .segmented-input:focus-visible + .segmented-option {
+      outline: 2px solid var(--accent-signal);
+      outline-offset: 2px;
+    }
+
+    /* Editorial Project Row Hover Lift */
+    .project-row {
+      transition-property: background-color;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-studio);
+    }
+
+    .project-row:hover {
+      background-color: #12161B;
+    }
+
+    .viz-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+    }
+
+    .shuffle-btn {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: #171B20;
+      border: 1px solid #232933;
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition-property: background-color, border-color, color, transform;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-studio);
+    }
+
+    .shuffle-btn:hover {
+      background-color: #1E242E;
+      border-color: #363F4F;
+    }
+
+    .shuffle-btn:active {
+      transform: translateY(1px);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    canvas:focus-visible {
+      outline: 2px solid var(--accent-signal);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-alabaster selection:bg-signal/30 selection:text-alabaster">
+
+  <!-- Single-Line Borderless Fixed Navigation -->
+  <header id="site-header" class="header-bar fixed top-0 inset-x-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Signature Orange Pulse Mark + Bold Wordmark -->
+      <a href="#top" class="flex items-center gap-3 text-alabaster hover:text-white studio-link shrink-0">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 1024 1024" fill="none" aria-hidden="true">
+          <path d="M 230 512 H 352 L 424 316 L 516 708 L 606 432 L 664 512 H 794" stroke="#F2541B" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">Galang Kangin</span>
+      </a>
+
+      <!-- Right: Single-Line Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 ui-meta font-medium text-slateMuted">
+        <a href="#projects" class="hover:text-alabaster studio-link">Projects</a>
+        <a href="#about" class="hover:text-alabaster studio-link">About</a>
+        <a href="https://github.com/GalangKangin" target="_blank" rel="noopener noreferrer" class="text-alabaster hover:text-signalHover studio-link inline-flex items-center gap-1.5 pl-4 border-l border-hairline">
+          <span>GitHub</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile Navigation Toggle -->
+      <button id="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-hairline bg-graphite/90 text-alabaster hover:border-slateMuted/50 studio-link">
+        <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden bg-graphite border-b border-hairline px-4 py-4">
+      <div class="flex flex-col gap-3 ui-meta font-medium text-slateMuted">
+        <a href="#projects" class="py-1.5 hover:text-alabaster studio-link">Projects</a>
+        <a href="#about" class="py-1.5 hover:text-alabaster studio-link">About</a>
+        <a href="https://github.com/GalangKangin" target="_blank" rel="noopener noreferrer" class="pt-3 mt-1 border-t border-hairline text-alabaster hover:text-signalHover studio-link">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Centered Hero + Interactive Generative Visualization Stage -->
+    <section class="hero-surface pt-28 sm:pt-36 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-hairline">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="hero-title">Tech Hobbyist</h1>
+          <p class="mt-6 mx-auto body-copy text-center">
+            Galang Kangin is just someone that is expressing their own creativity cause of boredom and urge to try new stuff
+          </p>
+          <div class="mt-8 flex justify-center">
+            <a href="#projects" class="studio-cta inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-signal hover:bg-signalHover text-white font-medium text-base">
+              <span>Browse projects</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Wide Interactive Random Generative Visualization Stage -->
+        <div class="mt-12 sm:mt-14 max-w-[1080px] mx-auto rounded-2xl border border-[#232933] bg-[#10141A] overflow-hidden">
+          <div class="px-4 sm:px-6 py-3.5 border-b border-[#232933] bg-[#0B0D10]/80 flex flex-wrap items-center justify-between gap-3">
+            <!-- Left: Connected 3-Way Segmented Mode Toggle -->
+            <div role="radiogroup" aria-label="Visualization mode" class="segmented-track overflow-x-auto">
+              <div class="relative">
+                <input id="viz-flow" type="radio" name="viz-mode" value="flow" class="segmented-input">
+                <label for="viz-flow" class="segmented-option">Flow field</label>
+              </div>
+              <div class="relative">
+                <input id="viz-swarm" type="radio" name="viz-mode" value="swarm" class="segmented-input">
+                <label for="viz-swarm" class="segmented-option">Gravity swarm</label>
+              </div>
+              <div class="relative">
+                <input id="viz-mesh" type="radio" name="viz-mode" value="mesh" class="segmented-input">
+                <label for="viz-mesh" class="segmented-option">Elastic mesh</label>
+              </div>
+            </div>
+
+            <!-- Right: Live Tabular Status + Shuffle Control -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 ui-meta text-slateMuted tabular">
+              <span id="viz-readout">Seed 4092, 420 particles</span>
+              <span class="hidden lg:inline">Move pointer or click canvas</span>
+              <button id="viz-shuffle" type="button" class="shuffle-btn" aria-label="Shuffle visualization mode and seed">
+                <svg class="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M12.5 3.5H14.5M14.5 3.5L12.5 1.5M14.5 3.5L12.5 5.5M1.5 12.5H4L10 3.5H12.5M12.5 12.5H14.5M14.5 12.5L12.5 10.5M14.5 12.5L12.5 14.5M1.5 3.5H4L6.2 6.8M8.8 10.7L10 12.5H12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Shuffle</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="viz-container" class="relative w-full h-72 sm:h-80 md:h-[368px] bg-[#10141A]">
+            <canvas
+              id="generative-canvas"
+              tabindex="0"
+              aria-label="Interactive generative visualization canvas. Drag or click to disturb particles and springs."
+              class="viz-canvas cursor-crosshair"
+            ></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Projects -->
+    <section id="projects" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-hairline scroll-mt-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <h2 class="section-heading">Projects</h2>
+
+          <!-- Connected Segmented Filter Control -->
+          <div role="radiogroup" aria-label="Filter projects by category" class="segmented-track overflow-x-auto self-start sm:self-auto">
+            <div class="relative">
+              <input id="filter-all" type="radio" name="project-filter" value="all" checked class="segmented-input">
+              <label for="filter-all" class="segmented-option">All</label>
+            </div>
+            <div class="relative">
+              <input id="filter-audio" type="radio" name="project-filter" value="audio" class="segmented-input">
+              <label for="filter-audio" class="segmented-option">Audio</label>
+            </div>
+            <div class="relative">
+              <input id="filter-hardware" type="radio" name="project-filter" value="hardware" class="segmented-input">
+              <label for="filter-hardware" class="segmented-option">Hardware</label>
+            </div>
+            <div class="relative">
+              <input id="filter-systems" type="radio" name="project-filter" value="systems" class="segmented-input">
+              <label for="filter-systems" class="segmented-option">Systems</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Hairline-Separated Project Directory -->
+        <div id="projects-list" class="mt-10 border-t border-b border-hairline divide-y divide-hairline">
+          <!-- 1. OpenGP150 -->
+          <article class="project-row py-7 sm:px-4 -mx-0 sm:-mx-4 rounded-xl grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start" data-category="audio hardware">
+            <div class="md:col-span-5 space-y-1.5">
+              <h3 class="item-title">OpenGP150</h3>
+              <p class="ui-meta text-slateMuted">Audio, Hardware, Rust GPLv3</p>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <p class="body-copy">
+                Custom open-source GPLv3 bare-metal Rust firmware and cross-platform companion suites for an i.MX RT1062 multi-effects pedal, featuring real-time neural amp modeling, IR convolution, and live USB/BLE control.
+              </p>
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 ui-meta font-medium">
+                <a href="https://github.com/GalangKangin/OpenGP150" target="_blank" rel="noopener noreferrer" class="text-alabaster hover:text-signalHover studio-link inline-flex items-center gap-1.5">
+                  <span>GitHub</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a href="https://galangkangin.github.io/OpenGP150/" target="_blank" rel="noopener noreferrer" class="text-slateMuted hover:text-alabaster studio-link inline-flex items-center gap-1.5">
+                  <span>Project site</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. MIDI Pulse -->
+          <article class="project-row py-7 sm:px-4 -mx-0 sm:-mx-4 rounded-xl grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start" data-category="hardware">
+            <div class="md:col-span-5 space-y-1.5">
+              <h3 class="item-title">MIDI Pulse</h3>
+              <p class="ui-meta text-slateMuted">Hardware, ESP32, Browser WebUI</p>
+            </div>
+            <div class="md:col-span-7">
+              <p class="body-copy">
+                Wireless ESP32-based programmable MIDI footswitch controller with a built-in responsive WebUI for bank mapping, CC toggling, and stage control.
+        <!-- Clean 2-Column Hairline-Separated Project Grid -->
+        <div id="projects-list" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-px bg-hairline border-t border-b border-hairline">
+          <!-- 1. OpenGP150 -->
+          <article class="project-row bg-obsidian p-6 sm:p-8 flex flex-col justify-between gap-5" data-category="audio hardware">
+            <div class="space-y-3">
+              <h3 class="item-title">OpenGP150</h3>
+              <p class="body-copy">
+                Custom GPLv3 Rust bare-metal firmware for the GP-150 multi-effects pedal with NAM A2-Lite amp modeling, tube power-amp and reactive cab simulation, 0.1-step knob control, live gain-reduction metering, and cross-platform macOS, Windows, and Android companion suites.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 ui-meta font-medium">
+              <a href="https://github.com/GalangKangin/OpenGP150" target="_blank" rel="noopener noreferrer" class="text-alabaster hover:text-signalHover studio-link inline-flex items-center gap-1.5">
+                <span>GitHub</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="https://galangkangin.github.io/OpenGP150/" target="_blank" rel="noopener noreferrer" class="text-slateMuted hover:text-alabaster studio-link inline-flex items-center gap-1.5">
+                <span>Project site</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. MIDI Pulse -->
+          <article class="project-row bg-obsidian p-6 sm:p-8 flex flex-col justify-between gap-5" data-category="audio hardware">
+            <div class="space-y-3">
+              <h3 class="item-title">MIDI Pulse</h3>
+              <p class="body-copy">
+                Custom ESP32-based programmable MIDI footswitch controller with an embedded WebUI for configuring bank layouts, PC/CC messages, and live rig switching over hardware MIDI and Wi-Fi.
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. Print & Scan Utility for Apple Silicon -->
+          <article class="project-row bg-obsidian p-6 sm:p-8 flex flex-col justify-between gap-5" data-category="systems">
+            <div class="space-y-3">
+              <h3 class="item-title">Print &amp; Scan Utility for Apple Silicon</h3>
+              <p class="body-copy">
+                Native arm64 macOS utility combining a reverse-engineered LIDIL print filter and SANE scanner backend for multi-page PDF and OCR scanning on legacy USB inkjet hardware.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4. Self-Hosted Home Server Stack -->
+          <article class="project-row bg-obsidian p-6 sm:p-8 flex flex-col justify-between gap-5" data-category="systems">
+            <div class="space-y-3">
+              <h3 class="item-title">Self-Hosted Home Server Stack</h3>
+              <p class="body-copy">
+                Headless OpenMediaVault home server orchestrating Docker services, Nextcloud All-in-One behind an Nginx reverse proxy, Tailscale subnet routing, Wake-on-LAN automation, and low-latency Sunshine and Moonlight desktop streaming.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: About Me -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-hairline scroll-mt-20">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="section-heading">About me</h2>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <p class="body-copy">
+            Most things I build start out of plain curiosity and boredom: wondering how a piece of gear works under the hood, opening it up, and disappearing down a weekend rabbit hole just to see what happens.
+          </p>
+          <p class="body-copy">
+            That usually turns into writing bare-metal firmware, modifying guitar electronics, configuring Linux setups, and building practical DIY utilities to keep hardware useful.
+          </p>
+        </div>
+
+        <!-- Clean 3-Column Typographic Matrix Separated by Hairlines -->
+        <div class="mt-14">
+          <h3 class="item-title pb-4 border-b border-hairline">What I tinker with</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 border-b border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline">
+            <div class="py-6 md:pr-8">
+              <div class="item-title">Embedded &amp; DSP</div>
+              <p class="body-copy mt-2">
+                Bare-metal Rust on ARM Cortex-M7, ESP32 microcontrollers, real-time audio pipelines, and low-level hardware reverse engineering.
+              </p>
+            </div>
+            <div class="py-6 md:px-8">
+              <div class="item-title">Audio &amp; Guitar Tinkering</div>
+              <p class="body-copy mt-2">
+                Custom multi-effects firmware, alternate tunings, guitar wiring mods, MIDI controllers, and audio mixing workflows.
+              </p>
+            </div>
+            <div class="py-6 md:pl-8">
+              <div class="item-title">Linux &amp; DIY Systems</div>
+              <p class="body-copy mt-2">
+                Arch Linux terminal-first tooling with Vim, self-hosted OpenMediaVault and Docker infrastructure, Nginx reverse proxies, and native macOS utilities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="py-10 px-4 sm:px-6 lg:px-8 bg-obsidian">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ui-meta text-slateMuted">
+      <div class="flex items-center gap-2.5 text-alabaster font-display font-semibold">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 1024 1024" fill="none" aria-hidden="true">
+          <path d="M 230 512 H 352 L 424 316 L 516 708 L 606 432 L 664 512 H 794" stroke="#F2541B" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Galang Kangin, 2026. Open-source work under GPLv3.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="https://github.com/GalangKangin" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster studio-link">GitHub</a>
+        <a href="https://github.com/GalangKangin/OpenGP150" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster studio-link">OpenGP150</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* 1. Header Scroll Separation & Mobile Menu */
+        const header = document.getElementById('site-header');
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+
+        function syncHeader() {
+          if (window.scrollY > 12) {
+            header.classList.add('is-scrolled');
+          } else {
+            header.classList.remove('is-scrolled');
+          }
+        }
+        window.addEventListener('scroll', syncHeader, { passive: true });
+        syncHeader();
+
+        mobileToggle.addEventListener('click', function () {
+          const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+          mobileToggle.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden', expanded);
+          iconOpen.classList.toggle('hidden', !expanded);
+          iconClose.classList.toggle('hidden', expanded);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+
+        /* 2. Interactive 3-Mode Generative Visualization Engine */
+        const vizContainer = document.getElementById('viz-container');
+        const canvas = document.getElementById('generative-canvas');
+        const ctx = canvas.getContext('2d');
+        const readoutEl = document.getElementById('viz-readout');
+        const shuffleBtn = document.getElementById('viz-shuffle');
+        const modeRadios = Array.from(document.querySelectorAll('input[name="viz-mode"]'));
+
+        const MODES = ['flow', 'swarm', 'mesh'];
+        let width = 800;
+        let height = 368;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const pointer = {
+          x: -9999,
+          y: -9999,
+          vx: 0,
+          vy: 0,
+          active: false,
+          down: false
+        };
+
+        /* Deterministic PRNG for procedural seeds */
+        function mulberry32(seed) {
+          let a = seed >>> 0;
+          return function () {
+            a |= 0;
+            a = (a + 0x6D2B79F5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        const state = {
+          mode: MODES[Math.floor(Math.random() * MODES.length)],
+          seed: Math.floor(1000 + Math.random() * 8999),
+          flowAngleShift: 0,
+          flowFreqX: 0.0045,
+          flowFreqY: 0.0045,
+          flowParticles: [],
+          swarmNodes: [],
+          shockwaves: [],
+          meshCols: 24,
+          meshRows: 10,
+          meshNodes: []
+        };
+
+        function updateReadout() {
+          if (state.mode === 'flow') {
+            readoutEl.textContent = 'Seed ' + state.seed + ', 420 particles';
+          } else if (state.mode === 'swarm') {
+            readoutEl.textContent = 'Seed ' + state.seed + ', 85 nodes';
+          } else {
+            readoutEl.textContent = 'Seed ' + state.seed + ', 24x10 springs';
+          }
+        }
+
+        function syncModeRadios() {
+          modeRadios.forEach(function (r) {
+            r.checked = r.value === state.mode;
+          });
+        }
+
+        function resizeViz() {
+          const rect = vizContainer.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(240, Math.round(rect.width));
+          height = Math.max(220, Math.round(rect.height));
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          initMode(state.mode, state.seed);
+          if (prefersReducedMotion) renderStaticFrame();
+        }
+
+        function initFlowField(rand) {
+          state.flowFreqX = 0.0032 + rand() * 0.0035;
+          state.flowFreqY = 0.0032 + rand() * 0.0035;
+          state.flowAngleShift = rand() * Math.PI * 2;
+          state.flowParticles = [];
+          const count = 420;
+          for (let i = 0; i < count; i++) {
+            const x = rand() * width;
+            const y = rand() * height;
+            state.flowParticles.push({
+              x: x,
+              y: y,
+              px: x,
+              py: y,
+              speed: 0.9 + rand() * 1.45,
+              energy: rand() * 0.25,
+              age: Math.floor(rand() * 180)
+            });
+          }
+          ctx.fillStyle = '#10141A';
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        function initGravitySwarm(rand) {
+          state.swarmNodes = [];
+          state.shockwaves = [];
+          const count = 85;
+          for (let i = 0; i < count; i++) {
+            const angle = rand() * Math.PI * 2;
+            const speed = 0.35 + rand() * 0.95;
+            state.swarmNodes.push({
+              x: 24 + rand() * (width - 48),
+              y: 24 + rand() * (height - 48),
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              r: 1.8 + rand() * 2.1,
+              energy: rand() * 0.3
+            });
+          }
+        }
+
+        function initElasticMesh(rand) {
+          state.meshNodes = [];
+          const cols = state.meshCols;
+          const rows = state.meshRows;
+          const padX = Math.max(24, width * 0.055);
+          const padY = Math.max(24, height * 0.11);
+          const spanX = width - padX * 2;
+          const spanY = height - padY * 2;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const bx = padX + (c / (cols - 1)) * spanX;
+              const by = padY + (r / (rows - 1)) * spanY;
+              const pinned = r === 0 || r === rows - 1 || c === 0 || c === cols - 1;
+              const seedRipple = pinned ? 0 : (rand() - 0.5) * 14;
+              state.meshNodes.push({
+                bx: bx,
+                by: by,
+                x: bx,
+                y: by + seedRipple,
+                vx: 0,
+                vy: 0,
+                pinned: pinned
+              });
+            }
+          }
+        }
+
+        function initMode(mode, seed) {
+          state.mode = mode;
+          state.seed = seed;
+          const rand = mulberry32(seed);
+          syncModeRadios();
+          updateReadout();
+
+          if (mode === 'flow') {
+            initFlowField(rand);
+          } else if (mode === 'swarm') {
+            initGravitySwarm(rand);
+          } else {
+            initElasticMesh(rand);
+          }
+        }
+
+        function drawSubtleGrid() {
+          ctx.strokeStyle = 'rgba(35, 41, 51, 0.42)';
+          ctx.lineWidth = 1;
+          const step = 48;
+          ctx.beginPath();
+          for (let x = step; x < width; x += step) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+          }
+          for (let y = step; y < height; y += step) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+          }
+          ctx.stroke();
+        }
+
+        function stepFlowField(timeSec) {
+          /* Soft persistence trail fade */
+          ctx.fillStyle = 'rgba(16, 20, 26, 0.11)';
+          ctx.fillRect(0, 0, width, height);
+
+          const fx = state.flowFreqX;
+          const fy = state.flowFreqY;
+          const shift = state.flowAngleShift + timeSec * 0.18;
+
+          for (let i = 0; i < state.flowParticles.length; i++) {
+            const p = state.flowParticles[i];
+            p.px = p.x;
+            p.py = p.y;
+
+            /* Smooth procedural curl-like trigonometric vector field */
+            const nx = p.x * fx;
+            const ny = p.y * fy;
+            let angle =
+              Math.sin(nx * 2.1 + shift) * Math.cos(ny * 1.9 - shift * 0.7) * Math.PI * 2 +
+              Math.cos((nx + ny) * 1.3 + shift * 0.5);
+
+            let vx = Math.cos(angle) * p.speed;
+            let vy = Math.sin(angle) * p.speed;
+
+            /* Pointer vortex warp */
+            if (pointer.active) {
+              const dx = p.x - pointer.x;
+              const dy = p.y - pointer.y;
+              const distSq = dx * dx + dy * dy;
+              const radius = 155;
+              if (distSq < radius * radius && distSq > 4) {
+                const dist = Math.sqrt(distSq);
+                const pull = (1 - dist / radius);
+                const tangX = -dy / dist;
+                const tangY = dx / dist;
+                vx += (tangX * 3.4 - (dx / dist) * 1.1) * pull;
+                vy += (tangY * 3.4 - (dy / dist) * 1.1) * pull;
+                p.energy = Math.min(1, p.energy + pull * 0.25);
+              }
+            }
+
+            p.x += vx;
+            p.y += vy;
+            p.energy *= 0.965;
+            p.age += 1;
+
+            if (p.x < 0 || p.x > width || p.y < 0 || p.y > height || p.age > 240) {
+              p.x = Math.random() * width;
+              p.y = Math.random() * height;
+              p.px = p.x;
+              p.py = p.y;
+              p.age = 0;
+              p.energy *= 0.4;
+              continue;
+            }
+
+            const e = p.energy;
+            if (e > 0.18) {
+              ctx.strokeStyle = 'rgba(242, 84, 27, ' + (0.28 + e * 0.68).toFixed(2) + ')';
+              ctx.lineWidth = 1.1 + e * 1.2;
+            } else {
+              ctx.strokeStyle = 'rgba(154, 164, 178, 0.28)';
+              ctx.lineWidth = 1.0;
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(p.px, p.py);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+
+          if (pointer.active) {
+            const glow = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, 72);
+            glow.addColorStop(0, 'rgba(242, 84, 27, 0.14)');
+            glow.addColorStop(1, 'rgba(242, 84, 27, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(pointer.x, pointer.y, 72, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        function stepGravitySwarm() {
+          ctx.fillStyle = '#10141A';
+          ctx.fillRect(0, 0, width, height);
+          drawSubtleGrid();
+
+          const nodes = state.swarmNodes;
+          const linkDist = 112;
+          const linkDistSq = linkDist * linkDist;
+
+          /* Update shockwave rings */
+          for (let s = state.shockwaves.length - 1; s >= 0; s--) {
+            const sw = state.shockwaves[s];
+            sw.r += 7.5;
+            sw.alpha *= 0.92;
+            ctx.strokeStyle = 'rgba(242, 84, 27, ' + sw.alpha.toFixed(2) + ')';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.stroke();
+            if (sw.alpha < 0.03) state.shockwaves.splice(s, 1);
+          }
+
+          /* Physics update */
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+
+            if (pointer.active) {
+              const dx = pointer.x - n.x;
+              const dy = pointer.y - n.y;
+              const distSq = dx * dx + dy * dy;
+              const wellR = 230;
+              if (distSq < wellR * wellR && distSq > 16) {
+                const dist = Math.sqrt(distSq);
+                const strength = (1 - dist / wellR) * 0.24;
+                /* Orbital gravity well: inward pull + tangential slingshot */
+                n.vx += (dx / dist) * strength + (-dy / dist) * (strength * 0.62);
+                n.vy += (dy / dist) * strength + (dx / dist) * (strength * 0.62);
+                n.energy = Math.min(1, n.energy + strength * 0.9);
+              }
+            }
+
+            n.vx *= 0.986;
+            n.vy *= 0.986;
+
+            /* Keep subtle ambient drift */
+            const speed = Math.hypot(n.vx, n.vy);
+            if (speed < 0.35) {
+              n.vx += (Math.random() - 0.5) * 0.06;
+              n.vy += (Math.random() - 0.5) * 0.06;
+            } else if (speed > 5.5) {
+              n.vx = (n.vx / speed) * 5.5;
+              n.vy = (n.vy / speed) * 5.5;
+            }
+
+            n.x += n.vx;
+            n.y += n.vy;
+            n.energy *= 0.965;
+
+            if (n.x < 10) { n.x = 10; n.vx = Math.abs(n.vx) * 0.85; }
+            if (n.x > width - 10) { n.x = width - 10; n.vx = -Math.abs(n.vx) * 0.85; }
+            if (n.y < 10) { n.y = 10; n.vy = Math.abs(n.vy) * 0.85; }
+            if (n.y > height - 10) { n.y = height - 10; n.vy = -Math.abs(n.vy) * 0.85; }
+          }
+
+          /* Proximity filaments */
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dSq = dx * dx + dy * dy;
+              if (dSq < linkDistSq) {
+                const closeness = 1 - Math.sqrt(dSq) / linkDist;
+                const heat = Math.max(a.energy, b.energy);
+                if (heat > 0.22) {
+                  ctx.strokeStyle = 'rgba(242, 84, 27, ' + (closeness * (0.25 + heat * 0.65)).toFixed(2) + ')';
+                  ctx.lineWidth = 1.0 + heat * 0.8;
+                } else {
+                  ctx.strokeStyle = 'rgba(154, 164, 178, ' + (closeness * 0.24).toFixed(2) + ')';
+                  ctx.lineWidth = 0.9;
+                }
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          /* Render glowing nodes */
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const hot = n.energy > 0.22;
+            ctx.fillStyle = hot
+              ? 'rgba(242, 84, 27, ' + (0.65 + n.energy * 0.35).toFixed(2) + ')'
+              : 'rgba(243, 245, 247, 0.72)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r + n.energy * 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          /* Orbital gravity well reticle */
+          if (pointer.active) {
+            ctx.strokeStyle = 'rgba(242, 84, 27, 0.38)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(pointer.x, pointer.y, 18, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        function stepElasticMesh() {
+          ctx.fillStyle = '#10141A';
+          ctx.fillRect(0, 0, width, height);
+
+          const cols = state.meshCols;
+          const rows = state.meshRows;
+          const nodes = state.meshNodes;
+          const kAnchor = 0.055;
+          const kNeighbor = 0.075;
+          const damping = 0.88;
+
+          /* Spring forces */
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx = r * cols + c;
+              const n = nodes[idx];
+              if (n.pinned) continue;
+
+              /* Hooke's law restoration to rest anchor */
+              let fx = (n.bx - n.x) * kAnchor;
+              let fy = (n.by - n.y) * kAnchor;
+
+              /* Neighbor spring coupling */
+              const left = nodes[idx - 1];
+              const right = nodes[idx + 1];
+              const up = nodes[idx - cols];
+              const down = nodes[idx + cols];
+
+              const restDx = (right.bx - left.bx) * 0.5;
+              const restDy = (down.by - up.by) * 0.5;
+              fx += ((left.x + right.x) * 0.5 - n.x) * kNeighbor;
+              fy += ((up.y + down.y) * 0.5 - n.y) * kNeighbor;
+              /* Keep subtle horizontal/vertical tension */
+              fx += ((up.x + down.x) * 0.5 - n.x) * (kNeighbor * 0.35);
+              fy += ((left.y + right.y) * 0.5 - n.y) * (kNeighbor * 0.35);
+              void restDx;
+              void restDy;
+
+              /* Tactile pointer ripple */
+              if (pointer.active) {
+                const dx = n.x - pointer.x;
+                const dy = n.y - pointer.y;
+                const distSq = dx * dx + dy * dy;
+                const rad = 115;
+                if (distSq < rad * rad && distSq > 1) {
+                  const dist = Math.sqrt(distSq);
+                  const falloff = 1 - dist / rad;
+                  fx += (pointer.vx * 0.28 + (dx / dist) * 1.4) * falloff;
+                  fy += (pointer.vy * 0.28 + (dy / dist) * 1.4) * falloff;
+                }
+              }
+
+              n.vx = (n.vx + fx) * damping;
+              n.vy = (n.vy + fy) * damping;
+            }
+          }
+
+          /* Integrate positions */
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (n.pinned) continue;
+            n.x += n.vx;
+            n.y += n.vy;
+          }
+
+          /* Draw lattice edges colored by displacement energy */
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx = r * cols + c;
+              const a = nodes[idx];
+              const dispA = Math.hypot(a.x - a.bx, a.y - a.by);
+
+              if (c < cols - 1) {
+                const b = nodes[idx + 1];
+                const disp = Math.min(1, (dispA + Math.hypot(b.x - b.bx, b.y - b.by)) / 32);
+                ctx.strokeStyle = disp > 0.14
+                  ? 'rgba(242, 84, 27, ' + (0.28 + disp * 0.72).toFixed(2) + ')'
+                  : 'rgba(154, 164, 178, 0.24)';
+                ctx.lineWidth = 1.0 + disp * 1.4;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+
+              if (r < rows - 1) {
+                const d = nodes[idx + cols];
+                const disp = Math.min(1, (dispA + Math.hypot(d.x - d.bx, d.y - d.by)) / 32);
+                ctx.strokeStyle = disp > 0.14
+                  ? 'rgba(242, 84, 27, ' + (0.28 + disp * 0.72).toFixed(2) + ')'
+                  : 'rgba(154, 164, 178, 0.24)';
+                ctx.lineWidth = 1.0 + disp * 1.4;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(d.x, d.y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          /* Draw lattice vertices */
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const disp = Math.min(1, Math.hypot(n.x - n.bx, n.y - n.by) / 22);
+            ctx.fillStyle = disp > 0.18
+              ? 'rgba(242, 84, 27, ' + (0.55 + disp * 0.45).toFixed(2) + ')'
+              : 'rgba(243, 245, 247, 0.48)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 1.5 + disp * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        function triggerImpulse(ix, iy) {
+          if (state.mode === 'flow') {
+            /* Burst radial cluster of bright orange particles & shift harmonic angle */
+            state.flowAngleShift += 0.65;
+            for (let i = 0; i < 65; i++) {
+              const p = state.flowParticles[Math.floor(Math.random() * state.flowParticles.length)];
+              const ang = (i / 65) * Math.PI * 2 + Math.random() * 0.2;
+              const rad = 4 + Math.random() * 26;
+              p.x = ix + Math.cos(ang) * rad;
+              p.y = iy + Math.sin(ang) * rad;
+              p.px = ix;
+              p.py = iy;
+              p.energy = 1.0;
+              p.age = 0;
+            }
+          } else if (state.mode === 'swarm') {
+            /* Expanding radial shockwave ring */
+            state.shockwaves.push({ x: ix, y: iy, r: 8, alpha: 0.9 });
+            for (let i = 0; i < state.swarmNodes.length; i++) {
+              const n = state.swarmNodes[i];
+              const dx = n.x - ix;
+              const dy = n.y - iy;
+              const dist = Math.max(12, Math.hypot(dx, dy));
+              if (dist < 260) {
+                const boost = (1 - dist / 260) * 6.2;
+                n.vx += (dx / dist) * boost;
+                n.vy += (dy / dist) * boost;
+                n.energy = 1.0;
+              }
+            }
+          } else {
+            /* Pluck the spring lattice with a strong radial wave impulse */
+            for (let i = 0; i < state.meshNodes.length; i++) {
+              const n = state.meshNodes[i];
+              if (n.pinned) continue;
+              const dx = n.x - ix;
+              const dy = n.y - iy;
+              const dist = Math.max(10, Math.hypot(dx, dy));
+              if (dist < 170) {
+                const force = (1 - dist / 170) * 15.5;
+                n.vx += (dx / dist) * force;
+                n.vy += (dy / dist) * force;
+              }
+            }
+          }
+          if (prefersReducedMotion) renderStaticFrame();
+        }
+
+        function renderStaticFrame() {
+          if (state.mode === 'flow') {
+            for (let step = 0; step < 36; step++) {
+              stepFlowField(step * 0.04);
+            }
+          } else if (state.mode === 'swarm') {
+            stepGravitySwarm();
+          } else {
+            for (let step = 0; step < 8; step++) {
+              stepElasticMesh();
+            }
+          }
+        }
+
+        /* Pointer Events (Mouse + Touch without blocking vertical mobile scroll) */
+        function updatePointer(evt) {
+          const rect = canvas.getBoundingClientRect();
+          const nx = evt.clientX - rect.left;
+          const ny = evt.clientY - rect.top;
+          if (pointer.active) {
+            pointer.vx = Math.max(-24, Math.min(24, nx - pointer.x));
+            pointer.vy = Math.max(-24, Math.min(24, ny - pointer.y));
+          } else {
+            pointer.vx = 0;
+            pointer.vy = 0;
+          }
+          pointer.x = nx;
+          pointer.y = ny;
+          pointer.active = true;
+        }
+
+        canvas.addEventListener('pointermove', function (evt) {
+          if (evt.pointerType === 'mouse' || pointer.down) {
+            updatePointer(evt);
+          }
+        });
+
+        canvas.addEventListener('pointerdown', function (evt) {
+          pointer.down = true;
+          updatePointer(evt);
+          triggerImpulse(pointer.x, pointer.y);
+        });
+
+        canvas.addEventListener('pointerup', function () {
+          pointer.down = false;
+        });
+
+        canvas.addEventListener('pointerleave', function () {
+          pointer.active = false;
+          pointer.down = false;
+          pointer.vx = 0;
+          pointer.vy = 0;
+        });
+
+        canvas.addEventListener('pointercancel', function () {
+          pointer.active = false;
+          pointer.down = false;
+        });
+
+        canvas.addEventListener('keydown', function (evt) {
+          if (evt.key === ' ' || evt.key === 'Enter') {
+            evt.preventDefault();
+            triggerImpulse(width * 0.5, height * 0.5);
+          }
+        });
+
+        modeRadios.forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            initMode(radio.value, state.seed);
+            if (prefersReducedMotion) renderStaticFrame();
+          });
+        });
+
+        shuffleBtn.addEventListener('click', function () {
+          const otherModes = MODES.filter(function (m) { return m !== state.mode; });
+          const nextMode = otherModes[Math.floor(Math.random() * otherModes.length)];
+          const nextSeed = Math.floor(1000 + Math.random() * 8999);
+          initMode(nextMode, nextSeed);
+          if (prefersReducedMotion) renderStaticFrame();
+        });
+
+        /* 3. Projects Segmented Filter (Supports Multi-Category Tags) */
+        const projectRows = Array.from(document.querySelectorAll('#projects-list .project-row'));
+
+        document.querySelectorAll('input[name="project-filter"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            const category = radio.value;
+            projectRows.forEach(function (row) {
+              const cats = (row.getAttribute('data-category') || '').split(/\s+/);
+              const visible = category === 'all' || cats.includes(category);
+              row.classList.toggle('hidden', !visible);
+            });
+          });
+        });
+
+        /* 4. ResizeObserver & Animation Loop */
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(function () {
+            resizeViz();
+          });
+          ro.observe(vizContainer);
+        } else {
+          window.addEventListener('resize', resizeViz);
+        }
+
+        resizeViz();
+
+        if (!prefersReducedMotion) {
+          let startTs = null;
+          function animate(ts) {
+            if (startTs === null) startTs = ts;
+            const elapsed = (ts - startTs) * 0.001;
+            if (state.mode === 'flow') {
+              stepFlowField(elapsed);
+            } else if (state.mode === 'swarm') {
+              stepGravitySwarm();
+            } else {
+              stepElasticMesh();
+            }
+            pointer.vx *= 0.85;
+            pointer.vy *= 0.85;
+            window.requestAnimationFrame(animate);
+          }
+          window.requestAnimationFrame(animate);
+        }
+      } catch (err) {
+        console.error('Page script error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
